@@ -30,13 +30,16 @@ class RoomPricing(unittest.TestCase):
 
 class HallPricing(unittest.TestCase):
     def test_billed_hours(self):
-        cases = {0: 1, 20: 1, 59: 1, 60: 1, 85: 1, 89: 1, 90: 2, 119: 2,
-                 145: 2, 150: 3, 160: 3, 240: 4, 600: 10}
+        cases = {0: 0, 20: 0, 30: 0, 31: 1, 59: 1, 60: 1, 85: 1, 89: 1, 90: 2, 119: 2,
+                 89 + 59 / 60: 1, 145: 2, 150: 3, 160: 3, 240: 4, 600: 10}
         for minutes, hours in cases.items():
             self.assertEqual(hall_billed_hours(minutes), hours, minutes)
 
     def test_one_chair(self):
-        self.assertEqual(hall_time_cost(20, 1), 15)
+        self.assertEqual(hall_time_cost(20, 1), 0)     # first 30 min free
+        self.assertEqual(hall_time_cost(30, 1), 0)
+        self.assertEqual(hall_time_cost(30 + 1 / 60, 1), 15)   # 30:01 -> 1h
+        self.assertEqual(hall_time_cost(31, 1), 15)
         self.assertEqual(hall_time_cost(85, 1), 15)    # 1h25 -> 1h
         self.assertEqual(hall_time_cost(90, 1), 30)    # 1h30 -> 2h
         self.assertEqual(hall_time_cost(160, 1), 40)   # 2h40 -> 3h

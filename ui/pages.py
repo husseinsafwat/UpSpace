@@ -472,8 +472,8 @@ class HallPage(BookingPage):
         self.start_btn.setEnabled(free > 0)
         tiers = self.db.hall_tiers()
         self.info.setText(f"Per chair: {' + '.join(fmt_money(t) for t in tiers)} {CURRENCY} for hours "
-                          f"1–{len(tiers)} (max {fmt_money(sum(tiers))}). Minimum 1 hour. Under 30 min extra is "
-                          "dropped, 30 min or more counts as a full hour. The whole group starts together.")
+                          f"1–{len(tiers)} (max {fmt_money(sum(tiers))}). First 30 min are free, even 1 second more = 1 hour. "
+                          "After that, under 30 min extra is dropped, 30 min or more counts as a full hour. The whole group starts together.")
 
     def reset_form(self):
         super().reset_form()
