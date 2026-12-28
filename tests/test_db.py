@@ -46,6 +46,16 @@ class DatabaseFlow(unittest.TestCase):
         self.db.open_hall_card("Six", "01000000005", 6)
         self.assertEqual(self.db.free_chairs(), 0)
 
+    def test_hall_first_half_hour_free_to_the_second(self):
+        start = datetime(2026, 1, 1, 10, 0, 0)
+        cid = self.db.open_hall_card("G", "01000000007", 2, when=start)
+        card = self.db.get_card(cid)
+        self.assertEqual(self.db.compute_bill(card, start + timedelta(minutes=30)).time_cost, 0)
+        late = self.db.compute_bill(card, start + timedelta(minutes=30, seconds=1))
+        self.assertEqual((late.billed_hours, late.time_cost), (1, 30))
+        self.assertEqual(self.db.compute_bill(card, start + timedelta(minutes=89, seconds=59)).billed_hours, 1)
+        self.assertEqual(self.db.compute_bill(card, start + timedelta(minutes=90)).billed_hours, 2)
+
     def test_hall_no_discount(self):
         cid = self.db.open_hall_card("G", "01000000006", 2)
         with self.assertRaises(BookingError):

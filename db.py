@@ -1235,7 +1235,8 @@ class Database:
     # ---------------------------------------------------------------- billing
     def compute_bill(self, card, end: datetime | None = None) -> Bill:
         end = end or datetime.now()
-        minutes = pricing.elapsed_minutes((end - parse_ts(card["start_time"])).total_seconds())
+        seconds = max(0.0, (end - parse_ts(card["start_time"])).total_seconds())
+        minutes = pricing.elapsed_minutes(seconds)
         items_total = self.items_total(card["id"])
         if card["kind"] == "room":
             eff = pricing.discounted_rate(card["rate"], card["discount_type"], card["discount_value"])
@@ -1244,8 +1245,9 @@ class Database:
             rate = card["rate"]
         else:
             tiers = self.card_tiers(card)
-            billed_hours = pricing.hall_billed_hours(minutes)
-            time_cost = pricing.hall_time_cost(minutes, card["chairs"], tiers)
+            exact_minutes = seconds / 60.0   # 30:01 counts as past the free half hour
+            billed_hours = pricing.hall_billed_hours(exact_minutes)
+            time_cost = pricing.hall_time_cost(exact_minutes, card["chairs"], tiers)
             rate = eff = pricing.hall_price_per_chair(billed_hours, tiers)
         exact = round(time_cost + items_total, 2)
         return Bill(minutes, billed_hours, rate, eff, time_cost, round(items_total, 2),
