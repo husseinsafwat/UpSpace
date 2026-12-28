@@ -22,7 +22,7 @@ Back this file up (copy it somewhere safe) now and then.
 |---|---|
 | Room time | exact minutes ÷ 60 × hourly price (after discount). No rounding, no minimum. |
 | Room discount | per card: EGP off each hour, or % off the hourly price. Never applies to drinks. |
-| Hall time | minimum 1 hour; after that, under 30 min extra is dropped, 30 min or more = full hour. Per chair: 15 + 15 + 10 + 10 for hours 1–4 (max 50, set in **Settings**). × number of chairs. No discount. |
+| Hall time | no minimum: up to 30 min is free, 31–59 min = 1 hour; from 1 hour on, under 30 min extra is dropped, 30 min or more = full hour (1:29 = 1 h, 1:30 = 2 h). Per chair: 15 + 15 + 10 + 10 for hours 1–4 (max 50, set in **Settings**). × number of chairs. No discount. |
 | Hall chairs | 16 in total (set in **Settings**). A booking can't take more than the free chairs. A group starts together on one card; chairs can't be added later, only drinks. |
 | Drinks, food & add-ons | only from the **Menu** tab. On a card, **+ Items** opens the menu: press + / − per item (and size), then **Review & confirm**. Add-ons are their own lines. **Edit items** on an open card changes quantities or removes items; what is taken off goes back to the inventory. |
 | Total | time cost + drinks/add-ons, **rounded to the nearest pound** (158.33 → 158, 158.50 → 159). |

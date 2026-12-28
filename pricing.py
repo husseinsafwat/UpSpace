@@ -2,8 +2,9 @@
 
 ROOM  : exact minutes / 60 x discounted hourly price. No rounding, no minimum.
         Discount is per card: EGP off each hour, or % off the hourly price.
-HALL  : billed hours = at least 1; after that a leftover under 30 min is dropped,
-        30 min or more counts as a full hour.
+HALL  : no minimum. The first 30 min are free (0:00-0:30 -> 0 h); 0:31-0:59 -> 1 h.
+        From 1 h on, a leftover under 30 min is dropped and 30 min or more
+        counts as a full hour (1:29 -> 1 h, 1:30 -> 2 h).
         Per chair: tier prices for hours 1-4 (default 15, 15, 10, 10, so max 50),
         x number of chairs. The tiers are edited in Settings and copied onto each
         hall card when it starts.
@@ -44,6 +45,8 @@ def room_time_cost(minutes: int, price_per_hour: float,
 
 
 def hall_billed_hours(minutes: int) -> int:
+    if minutes <= 30:
+        return 0
     if minutes < 60:
         return 1
     hours, rest = divmod(minutes, 60)
